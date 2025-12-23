@@ -59,7 +59,7 @@ mysql --version
 
 ```bash
 # Clone from GitHub
-git clone https://github.com/yourusername/user-listing-api.git
+git clone https://github.com/RKPROGRAMMING10K/user-listing-api.git
 cd user-listing-api
 
 # Or if you downloaded as ZIP
@@ -119,7 +119,7 @@ mysql --version
 
 ```bash
 # Clone from GitHub
-git clone https://github.com/yourusername/user-listing-api.git
+git clone https://github.com/RKPROGRAMMING10K/user-listing-api.git
 cd user-listing-api
 
 # Or if you downloaded as ZIP
@@ -198,7 +198,7 @@ choco install mysql -y
 
 ```cmd
 # Clone from GitHub
-git clone https://github.com/yourusername/user-listing-api.git
+git clone https://github.com/RKPROGRAMMING10K/user-listing-api.git
 cd user-listing-api
 
 # Or download ZIP and extract
@@ -473,130 +473,6 @@ Invoke-RestMethod -Uri "http://localhost:8000/api/delete_user.php?id=11" -Method
 
 ---
 
-## 📱 Flutter Integration
-
-### Configuration for Different Platforms
-
-#### Android Emulator
-
-```dart
-class ApiService {
-  static const String baseUrl = 'http://10.0.2.2:8000';
-}
-```
-
-#### iOS Simulator
-
-```dart
-class ApiService {
-  static const String baseUrl = 'http://localhost:8000';
-}
-```
-
-#### Physical Device
-
-**Step 1: Find Your Computer's IP Address**
-
-**Linux/macOS:**
-```bash
-ifconfig | grep "inet "
-# or
-ip addr show | grep "inet "
-```
-
-**Windows:**
-```cmd
-ipconfig
-```
-
-Look for your local IP (e.g., `192.168.1.100`)
-
-**Step 2: Start Server on All Interfaces**
-
-```bash
-# Instead of localhost:8000
-php -S 0.0.0.0:8000
-```
-
-**Step 3: Update Flutter App**
-
-```dart
-class ApiService {
-  static const String baseUrl = 'http://192.168.1.100:8000'; // Your IP
-}
-```
-
-### Sample Flutter Implementation
-
-```dart
-import 'dart:convert';
-import 'package:http/http.dart' as http;
-
-class ApiService {
-  static const String baseUrl = 'http://10.0.2.2:8000'; // Android Emulator
-  
-  // Get all users
-  Future<List<User>> getUsers() async {
-    final response = await http.get(
-      Uri.parse('$baseUrl/api/users.php'),
-    );
-    
-    if (response.statusCode == 200) {
-      final data = json.decode(response.body);
-      if (data['success']) {
-        return (data['data'] as List)
-            .map((json) => User.fromJson(json))
-            .toList();
-      }
-    }
-    throw Exception('Failed to load users');
-  }
-  
-  // Create user
-  Future<User> createUser({
-    required String name,
-    required String email,
-    String role = 'user',
-    String status = 'active',
-  }) async {
-    final response = await http.post(
-      Uri.parse('$baseUrl/api/create_user.php'),
-      headers: {'Content-Type': 'application/json'},
-      body: json.encode({
-        'name': name,
-        'email': email,
-        'role': role,
-        'status': status,
-      }),
-    );
-    
-    if (response.statusCode == 200 || response.statusCode == 201) {
-      final data = json.decode(response.body);
-      if (data['success']) {
-        return User.fromJson(data['data']);
-      }
-    }
-    throw Exception('Failed to create user');
-  }
-  
-  // Delete user
-  Future<void> deleteUser(int userId) async {
-    final response = await http.delete(
-      Uri.parse('$baseUrl/api/delete_user.php?id=$userId'),
-    );
-    
-    if (response.statusCode == 200) {
-      final data = json.decode(response.body);
-      if (data['success']) {
-        return;
-      }
-    }
-    throw Exception('Failed to delete user');
-  }
-}
-```
-
----
 
 ## 📂 Project Structure
 
@@ -727,4 +603,4 @@ For issues or questions, please open an issue on GitHub.
 
 ---
 
-**Made with ❤️ for Flutter developers**
+**Made with ❤️ for Technical Assesments (Rohit Vishwakarma)**
